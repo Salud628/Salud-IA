@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Salud IA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">💚 Salud IA</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="acerca.html">Acerca</a></li>
+        <li><a href="ventajas.html">Ventajas</a></li>
+        <li><a href="galeria.html">Galería</a></li>
+        <li><a href="recursos.html">Recursos</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+</nav>
+
+<section class="contact">
+    <h2>Contáctanos</h2>
+    <p>Escríbenos a: <a href="mailto:salud@gmail.com">salud@gmail.com</a></p>
+
+    <!-- Formulario de contacto -->
+    <form class="contact-form">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
+        <textarea name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+        <button type="submit">Enviar</button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2025 | Chatbot de Orientación en Salud Básica</p>
+</footer>
+
+<!-- ========= FIREBASE + FIRESTORE ========= -->
+<script type="module">
+  // Importar SDK de Firebase (misma versión para todo)
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } 
+    from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+  // Configuración de tu proyecto Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyAdmChMLEVRRKhuy4HXrDF1gZad8i-mmZk",
+    authDomain: "salud-ia-cdae5.firebaseapp.com",
+    projectId: "salud-ia-cdae5",
+    storageBucket: "salud-ia-cdae5.firebasestorage.app",
+    messagingSenderId: "893292749826",
+    appId: "1:893292749826:web:dbfe05e7536b239510f31b",
+    measurementId: "G-2FQN3CW2ZL"
+  };
+
+  // Inicializar Firebase y Firestore
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Referencia al formulario
+  const form = document.querySelector(".contact-form");
+
+  if (form) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nombre = form.nombre.value.trim();
+      const correo = form.correo.value.trim();
+      const mensaje = form.mensaje.value.trim();
+
+      if (!nombre || !correo || !mensaje) {
+        alert("Por favor completa todos los campos.");
+        return;
+      }
+
+      try {
+        await addDoc(collection(db, "mensajesContacto"), {
+          nombre,
+          correo,
+          mensaje,
+          fecha: serverTimestamp()
+        });
+
+        alert("✅ ¡Gracias! Tu mensaje ha sido enviado correctamente.");
+        form.reset();
+      } catch (error) {
+        console.error("Error al guardar en Firestore:", error);
+        alert("❌ Ocurrió un error al enviar el mensaje. Revisa la consola (F12) para más detalles.");
+      }
+    });
+  } else {
+    console.error("No se encontró el formulario .contact-form");
+  }
+</script>
+<!-- ========= FIN FIREBASE ========= -->
+
+</body>
+</html>

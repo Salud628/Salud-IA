@@ -1,0 +1,46 @@
+reglas:
+  - id: R1
+    si_menciona:
+      - "bajar de peso" 
+      - "perder peso"
+      - "adelgazar"
+      - "bajar grasa"
+    entonces: "Mantén una alimentación rica en frutas, verduras y proteínas magras + ejercicios de bajo impacto."
+  - id: R2
+    si_menciona:
+      - "aumentar masa muscular"
+      - "ganar masa"
+      - "hipertrofia"
+      - "ganar musculo"
+    entonces: "Dieta alta en proteínas + ejercicios de fuerza/resistencia."
+  - id: R3
+    si_menciona:
+      - "comida chatarra"
+      - "alimentos poco saludables"
+      - "ultraprocesados"
+      - "grasas saturadas"
+    entonces: "Advertir sobre riesgos de ultraprocesados y grasas saturadas."
+  - id: R4
+    si_menciona:
+      - "hacer ejercicio"
+      - "rutina"
+      - "entrenar"
+    entonces: "Recomendar caminatas diarias o ejercicio moderado."
+  - id: R5
+    si_menciona:
+      - "no tengo tiempo"
+      - "poco tiempo"
+    entonces: "Sugerir rutinas de 10–15 minutos."
+  - id: R6
+    si_menciona:
+      - "no puedo dormir"
+      - "insomnio"
+    entonces: "Evitar pantallas y mantener horarios regulares de sueño."
+  - id: R7
+    si_menciona:
+      - "estres"
+      - "ansiedad"
+    entonces: "Ejercicios de respiración o meditación."
+  - id: R8
+    si_menciona: []
+    entonces: "Lo siento… ¿Deseas consejos sobre alimentación, ejercicio o descanso?"
